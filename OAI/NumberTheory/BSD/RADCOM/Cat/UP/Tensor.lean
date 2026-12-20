@@ -3,6 +3,7 @@ module
 public import OAI.NumberTheory.BSD.RADCOM.Cat.UP.Natural
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Tensor.Rectangle
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Length.ProductDefs
+import OAI.NumberTheory.BSD.RADCOM.Cat.Tensor.Functors
 import OAI.NumberTheory.BSD.RADCOM.Cat.Wt
 
 /-!
@@ -128,26 +129,8 @@ theorem arr_prod_iso (hf : FitsArr U f) (hg : FitsArr U g)
     prod_rank, prod_rank, arr_prod_len hf hg]
   exact ⟨congrArg₂ _ hi.1.len_eq hj.1.len_eq, congrArg₂ _ hi.2.len_eq hj.2.len_eq⟩
 
-def preR (x : (UP U C).Ob) : PreFun U C (UP U C) where
-  ob X := ob U X * x
-  arr f := arr U (fun i => f i * (rep x i).id)
-  ob_congr _ he := by rw [UP.ob_congr he]
-  arr_congr _ he := by
-    apply UP.arr_congr
-    exact he.mono fun i hi => by rw [hi]
-  arr_on hf := by
-    have t := arr_prod_on hf (fits_rep x).id
-    rw [UP.arr_id (fits_rep x), ob_rep, src_arr, tgt_arr] at t
-    exact t
-  arr_id {X} hx := by
-    simp only [← Ob.id_mul]
-    rw [UP.arr_id (hx.mul (fits_rep x)), prod hx (fits_rep x), ob_rep]
-  arr_add hf hg hp := by
-    rw [← UP.arr_add (hf.mul (fits_rep x).id) (hg.mul (fits_rep x).id)]
-    exact UP.arr_congr (hp.mono fun _ hi => add_mul_arr hi _)
-  arr_comp hg hf hm := by
-    rw [← UP.arr_comp (hg.mul (fits_rep x).id) (hf.mul (fits_rep x).id)]
-    exact UP.arr_congr (hm.mono fun _ hi => comp_mul_id hi _)
+def preR (x : (UP U C).Ob) : PreFun U C (UP U C) :=
+  PreFun.ofTotalFamily (fun i => (rep x i).tensorRight) (fun {_} hx => hx.mul (fits_rep x))
 
 local instance (x : (UP U C).Ob) : (preR x).Inverts where
   iso h := by
@@ -156,26 +139,8 @@ local instance (x : (UP U C).Ob) : (preR x).Inverts where
       exact Ob.iso_id _
     exact arr_prod_iso h.fits (fits_rep x).id h.iso e
 
-def preL (x : (UP U C).Ob) : PreFun U C (UP U C) where
-  ob X := x * ob U X
-  arr f := arr U (fun i => (rep x i).id * f i)
-  ob_congr _ he := by rw [UP.ob_congr he]
-  arr_congr _ he := by
-    apply UP.arr_congr
-    exact he.mono fun i hi => by rw [hi]
-  arr_on hf := by
-    have t := arr_prod_on (fits_rep x).id hf
-    rw [UP.arr_id (fits_rep x), ob_rep, src_arr, tgt_arr] at t
-    exact t
-  arr_id {X} hx := by
-    simp only [← Ob.id_mul]
-    rw [UP.arr_id ((fits_rep x).mul hx), prod (fits_rep x) hx, ob_rep]
-  arr_add hf hg hp := by
-    rw [← UP.arr_add ((fits_rep x).id.mul hf) ((fits_rep x).id.mul hg)]
-    exact UP.arr_congr (hp.mono fun _ hi => mul_add_arr _ hi)
-  arr_comp hg hf hm := by
-    rw [← UP.arr_comp ((fits_rep x).id.mul hg) ((fits_rep x).id.mul hf)]
-    exact UP.arr_congr (hm.mono fun _ hi => id_mul_comp _ hi)
+def preL (x : (UP U C).Ob) : PreFun U C (UP U C) :=
+  PreFun.ofTotalFamily (fun i => (rep x i).tensorLeft) (fun {_} hx => (fits_rep x).mul hx)
 
 local instance (x : (UP U C).Ob) : (preL x).Inverts where
   iso h := by
@@ -190,25 +155,25 @@ abbrev R (x : (UP U C).Ob) := (preR x).desc
 
 @[local wt] theorem R_ob (x y : (UP U C).Ob) : (R x).ob y = y * x := by
   obtain ⟨Y, hy, rfl⟩ := ob_lift y
-  exact (preR x).desc_ob hy
+  exact ((preR x).desc_ob hy).trans ((prod hy (fits_rep x)).trans (by rw [ob_rep]))
 
 theorem R_arr (hx : Fits U X) (hf : FitsArr U f) :
     (R (ob U X)).arr (arr U f) = arr U (fun i => f i * (X i).id) := by
   refine ((preR (ob U X)).desc_arr hf).trans ?_
   apply arr_congr
-  exact (rep_ob hx).mono fun i hi => by rw [hi]
+  exact (rep_ob hx).mono fun i hi => by rw [Ob.tensorRight_arr, hi]
 
 abbrev L (x : (UP U C).Ob) := (preL x).desc
 
 @[local wt] theorem L_ob (x y : (UP U C).Ob) : (L x).ob y = x * y := by
   obtain ⟨Y, hy, rfl⟩ := ob_lift y
-  exact (preL x).desc_ob hy
+  exact ((preL x).desc_ob hy).trans ((prod (fits_rep x) hy).trans (by rw [ob_rep]))
 
 theorem L_arr (hx : Fits U X) (hf : FitsArr U f) :
     (L (ob U X)).arr (arr U f) = arr U (fun i => (X i).id * f i) := by
   refine ((preL (ob U X)).desc_arr hf).trans ?_
   apply arr_congr
-  exact (rep_ob hx).mono fun i hi => by rw [hi]
+  exact (rep_ob hx).mono fun i hi => by rw [Ob.tensorLeft_arr, hi]
 
 attribute [local wt] Map.src_arr Map.tgt_arr Map.dom_all Map.iso_arr
 
