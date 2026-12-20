@@ -86,8 +86,6 @@ end
 instance : Blocks (H.web) where
   stack_inf I _ a b := (lim_stack H I fun j => (a j).lim_rep.inf (b j).lim_rep).eq
     ((st H I a).inf (st H I b)) fun _ => Blocks.stack_inf ..
-  stack_sup I _ a b := (lim_stack H I fun j => (a j).lim_rep.sup (b j).lim_rep).eq
-    ((st H I a).sup (st H I b)) fun _ => Blocks.stack_sup ..
   stack_shift I _ a s := (lim_stack H I fun j => (a j).lim_rep.shift s).eq
     ((st H I a).shift s) fun _ => Blocks.stack_shift ..
   dist_stack I _ a b := by

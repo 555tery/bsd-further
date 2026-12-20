@@ -51,9 +51,6 @@ instance [Rich F] : Blocks (web W) where
   stack_inf I _ a b := by
     obtain ⟨_, _, _, h, k⟩ := many₂ a b
     exact (st I fun i => (h i).inf (k i)).eq ((st I h).inf (st I k)) (stack_inf ..)
-  stack_sup I _ a b := by
-    obtain ⟨_, _, _, h, k⟩ := many₂ a b
-    exact (st I fun i => (h i).sup (k i)).eq ((st I h).sup (st I k)) (stack_sup ..)
   stack_shift I _ a s := by
     obtain ⟨_, _, h⟩ := many a
     exact (st I fun i => (h i).shift s).eq ((st I h).shift s) (stack_shift ..)

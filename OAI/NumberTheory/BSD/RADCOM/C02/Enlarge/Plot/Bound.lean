@@ -128,8 +128,6 @@ lemma mix_only (I : Slots) (g : I.GLQ) (i j : I) (hg : I.Single g i j)
 instance [AllTight W] : Blocks p.web where
   stack_inf I {_} x y := display_inj
     (lstk_inf I (fun i => display (x i)) (fun i => display (y i)))
-  stack_sup I {_} x y := display_inj
-    (lstk_sup I (fun i => display (x i)) (fun i => display (y i)))
   stack_shift I {_} x t := display_inj
     (lstk_shift I (fun i => display (x i)) t)
   dist_stack I {_} x y := dist_lstk I (fun i => display (x i)) (fun i => display (y i))

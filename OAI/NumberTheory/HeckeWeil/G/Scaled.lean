@@ -64,7 +64,6 @@ instance : Lat (W.scaled c) where
   act_inf g x y := Rescale.ext (Lat.act_inf g x.val y.val)
   act_shift g x _ := Rescale.ext (Lat.act_shift g x.val _)
   inf_ten x y z := Rescale.ext (Lat.inf_ten x.val y.val z.val)
-  sup_ten x y z := Rescale.ext (Lat.sup_ten x.val y.val z.val)
   shift_ten x _ y := Rescale.ext (Lat.shift_ten x.val _ y.val)
 
 lemma len_eq (x : W.scaled c A) : len x = factor c * len x.val := rfl
@@ -117,7 +116,6 @@ lemma val_stack_only (I : Slots) (i : I) (x u : W.scaled c A) :
 
 instance : Blocks (W.scaled c) where
   stack_inf I _ x y := Rescale.ext (Blocks.stack_inf I (fun i => (x i).val) (fun i => (y i).val))
-  stack_sup I _ x y := Rescale.ext (Blocks.stack_sup I (fun i => (x i).val) (fun i => (y i).val))
   stack_shift I _ x _ := Rescale.ext (Blocks.stack_shift I (fun i => (x i).val) _)
   dist_stack I _ x y := by
     simp only [dist_eq, val_stack, mul_pow, Blocks.dist_stack, ← Finset.mul_sum, mul_div_assoc]

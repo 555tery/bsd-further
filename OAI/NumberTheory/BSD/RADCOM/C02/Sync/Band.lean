@@ -200,7 +200,6 @@ instance : Lat (band W) where
   act_inf g x y := ext fun j => Lat.act_inf g (coord j x) (coord j y)
   act_shift g x s := ext fun j => Lat.act_shift g (coord j x) s
   inf_ten x y z := ext fun j => Lat.inf_ten (coord j x) (coord j y) (coord j z)
-  sup_ten x y z := ext fun j => Lat.sup_ten (coord j x) (coord j y) (coord j z)
   shift_ten x s y := ext fun j => Lat.shift_ten (coord j x) s (coord j y)
 
 end
@@ -278,8 +277,6 @@ lemma bonly (j : J) (I : Slots) (i : I) (x u : band W A) :
 instance : Blocks (band W) where
   stack_inf I _ x y := ext fun j =>
     Blocks.stack_inf I (fun i => coord j (x i)) (fun i => coord j (y i))
-  stack_sup I _ x y := ext fun j =>
-    Blocks.stack_sup I (fun i => coord j (x i)) (fun i => coord j (y i))
   stack_shift I _ x s := ext fun j => Blocks.stack_shift I (fun i => coord j (x i)) s
   stack_const I _ X := ext fun j => Blocks.stack_const I (coord j X)
   stack_ten I _ _ x Y := ext fun j => Blocks.stack_ten I (fun i => coord j (x i)) (coord j Y)

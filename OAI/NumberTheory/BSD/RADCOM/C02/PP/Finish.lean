@@ -210,7 +210,6 @@ lemma looseWin : Mark.LooseWindow (web E) := fun _ => win
 local instance : Mark.Loose (web E) where
   toLooseData := inferInstance
   lstk_inf I := array_inf I
-  lstk_sup I := array_sup I
   lstk_shift I := array_shift I
   dist_lstk I := array_dist I
   lstk_const I := array_const I

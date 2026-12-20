@@ -197,8 +197,6 @@ instance : Lat (web U W) where
     rw [move_on _ hi, move_on _ hi, Lat.act_shift]
   inf_ten a b c := ((a.lim_rep.inf b.lim_rep).gten c.lim_rep).eq
     ((a.lim_rep.gten c.lim_rep).inf (b.lim_rep.gten c.lim_rep)) fun _ => Lat.inf_ten ..
-  sup_ten a b c := ((a.lim_rep.sup b.lim_rep).gten c.lim_rep).eq
-    ((a.lim_rep.gten c.lim_rep).sup (b.lim_rep.gten c.lim_rep)) fun _ => Lat.sup_ten ..
   shift_ten a s b := ((a.lim_rep.shiftConst s).gten b.lim_rep).eq
     ((a.lim_rep.gten b.lim_rep).shiftConst s) fun _ => Lat.shift_ten ..
 

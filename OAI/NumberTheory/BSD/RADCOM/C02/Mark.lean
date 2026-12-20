@@ -126,12 +126,13 @@ end
 class Loose (W : Web 𝓡) [Lat W] extends LooseData W where
   lstk_inf (I : Slots) {A : 𝓡} (x y : I → W A) :
     lstk I (fun i => x i ⊓ y i) = lstk I x ⊓ lstk I y
-  lstk_sup (I : Slots) {A : 𝓡} (x y : I → W A) :
-    lstk I (fun i => x i ⊔ y i) = lstk I x ⊔ lstk I y
   lstk_shift (I : Slots) {A : 𝓡} (x : I → W A) (s : ℝ) :
     lstk I (fun i => shift (x i) s) = shift (lstk I x) s
   dist_lstk (I : Slots) {A : 𝓡} (x y : I → W A) :
     dist (lstk I x) (lstk I y) ^ 2 = (∑ i, dist (x i) (y i) ^ 2) / Fintype.card I
+  lstk_sup (I : Slots) {A : 𝓡} (x y : I → W A) :
+    lstk I (fun i => x i ⊔ y i) = lstk I x ⊔ lstk I y :=
+    map_sup_of_map_inf_of_average (lstk I) (lstk_inf I) (dist_lstk I) x y
   lstk_const (I : Slots) {A : 𝓡} (x : W A) :
     lstk I (fun _ => x) = arrayZip I A ▷ᵍ (0 ⊗ᵍ x)
   lstk_ten (I : Slots) {A B : 𝓡} (x : I → W A) (y : W B) :
@@ -271,7 +272,6 @@ instance baseBlocks (W : Web 𝓡) [Lat W] [Loose W] : Blocks (base W) where
   stack I {A} := lstk I (A := includeBase F τ A) (W := W)
   mix I {A} := lmix I (A := includeBase F τ A) (W := W)
   stack_inf I {A} := lstk_inf (A := includeBase F τ A) (W := W) I
-  stack_sup I {A} := lstk_sup (A := includeBase F τ A) (W := W) I
   stack_shift I {A} := lstk_shift (A := includeBase F τ A) (W := W) I
   dist_stack I {A} := dist_lstk (A := includeBase F τ A) (W := W) I
   stack_const I {A} := lstk_const (A := includeBase F τ A) (W := W) I

@@ -256,12 +256,6 @@ instance : Lat (web p) where
     pass (seeDense p) z
     rw [← seeInf, ← seeTen, ← seeTen, ← seeTen, ← seeInf]
     exact seeCongr p (Lat.inf_ten x.val y.val z.val)
-  sup_ten x y z := by
-    pass (seeDense p) x
-    pass (seeDense p) y
-    pass (seeDense p) z
-    rw [← seeSup, ← seeTen, ← seeTen, ← seeTen, ← seeSup]
-    exact seeCongr p (Lat.sup_ten x.val y.val z.val)
   shift_ten x t y := by
     pass (seeDense p) x
     pass (seeDense p) y

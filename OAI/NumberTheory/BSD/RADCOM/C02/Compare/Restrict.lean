@@ -41,7 +41,6 @@ instance restrictionLat : Lat (restriction W) where
   act_inf g := Lat.act_inf (W := W) (inclGate g)
   act_shift g := Lat.act_shift (W := W) (inclGate g)
   inf_ten {A B} := Lat.inf_ten (W := W) (A := incl A) (B := incl B)
-  sup_ten {A B} := Lat.sup_ten (W := W) (A := incl A) (B := incl B)
   shift_ten {A B} := Lat.shift_ten (W := W) (A := incl A) (B := incl B)
 
 instance [AllTight W] : AllTight (restriction W) where
@@ -54,7 +53,6 @@ instance [Loose W] : Loose (restriction W) where
   lstk I {A} := lstk (W := W) (A := incl A) I
   lmix I {A} := lmix (W := W) (A := incl A) I
   lstk_inf I {A} := Loose.lstk_inf (W := W) (A := incl A) I
-  lstk_sup I {A} := Loose.lstk_sup (W := W) (A := incl A) I
   lstk_shift I {A} := Loose.lstk_shift (W := W) (A := incl A) I
   dist_lstk I {A} := Loose.dist_lstk (W := W) (A := incl A) I
   lstk_const I {A} := Loose.lstk_const (W := W) (A := incl A) I

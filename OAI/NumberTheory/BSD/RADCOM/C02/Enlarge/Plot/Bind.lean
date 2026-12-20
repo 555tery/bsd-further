@@ -209,7 +209,6 @@ instance : Lat p.web where
   act_inf g x y := ext <| Lat.act_inf (mirror g (pick g)) (display x) (display y)
   act_shift g x s := ext <| Lat.act_shift (mirror g (pick g)) (display x) s
   inf_ten := inf_ten
-  sup_ten := sup_ten
   shift_ten := shift_ten
 
 omit [Copies F] [Full F] in

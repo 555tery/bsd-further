@@ -127,7 +127,6 @@ instance : Lat (W.sub s) where
   act_inf g x y := Region.ext (Lat.act_inf g x.val y.val)
   act_shift g x t := Region.ext (Lat.act_shift g x.val t)
   inf_ten x x' y := Region.ext (Lat.inf_ten x.val x'.val y.val)
-  sup_ten x x' y := Region.ext (Lat.sup_ten x.val x'.val y.val)
   shift_ten x t y := Region.ext (Lat.shift_ten x.val t y.val)
 
 instance [∀ A, Region.NoTail (s A)] : AllTight (W.sub s) where
@@ -151,7 +150,6 @@ variable [Copies F] [Blocks W] [ArrayClosed s]
 
 instance : Blocks (W.sub s) where
   stack_inf I _ x y := Region.ext (Blocks.stack_inf I (fun i => (x i).val) (fun i => (y i).val))
-  stack_sup I _ x y := Region.ext (Blocks.stack_sup I (fun i => (x i).val) (fun i => (y i).val))
   stack_shift I _ x t := Region.ext (Blocks.stack_shift I (fun i => (x i).val) t)
   dist_stack I _ x y := Blocks.dist_stack I (fun i => (x i).val) (fun i => (y i).val)
   stack_const I _ x := Region.ext (Blocks.stack_const I x.val)

@@ -63,7 +63,6 @@ instance : Lat W.rev where
   act_inf g x y := Rev.ext (Lat.act_sup g x.val y.val)
   act_shift g x s := Rev.ext (Lat.act_shift g x.val (-s))
   inf_ten x y z := Rev.ext (Lat.sup_ten x.val y.val z.val)
-  sup_ten x y z := Rev.ext (Lat.inf_ten x.val y.val z.val)
   shift_ten x s y := Rev.ext (Lat.shift_ten x.val (-s) y.val)
 
 lemma le_iff {x y : W.rev A} : x ≤ y ↔ y.val ≤ x.val := .rfl
@@ -134,7 +133,6 @@ private lemma rev_baseData : W.rev.BaseData :=
 /-- Blocks for reversal. -/
 abbrev revBlocks (w : W.Windows) : Blocks W.rev where
   stack_inf I _ x y := Rev.ext (Blocks.stack_sup I (fun i => (x i).val) (fun i => (y i).val))
-  stack_sup I _ x y := Rev.ext (Blocks.stack_inf I (fun i => (x i).val) (fun i => (y i).val))
   stack_shift I _ x s := Rev.ext (Blocks.stack_shift I (fun i => (x i).val) (-s))
   dist_stack I _ x y := Blocks.dist_stack I (fun i => (x i).val) (fun i => (y i).val)
   stack_const I _ x := Rev.ext (Blocks.stack_const I x.val)

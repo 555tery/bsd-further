@@ -253,12 +253,13 @@ theorem Web.copyLatticeModular {F : Frame} {W : Web F} [Lat W] (A : F) :
 class Blocks (W : Web F) [Lat W] extends BlockData W where
   stack_inf (I : Slots) {A : F} (x y : I → W A) :
     stack I (fun i => x i ⊓ y i) = stack I x ⊓ stack I y
-  stack_sup (I : Slots) {A : F} (x y : I → W A) :
-    stack I (fun i => x i ⊔ y i) = stack I x ⊔ stack I y
   stack_shift (I : Slots) {A : F} (x : I → W A) (s : ℝ) :
     stack I (fun i => shift (x i) s) = shift (stack I x) s
   dist_stack (I : Slots) {A : F} (x y : I → W A) :
     dist (stack I x) (stack I y) ^ 2 = (∑ i, dist (x i) (y i) ^ 2) / Fintype.card I
+  stack_sup (I : Slots) {A : F} (x y : I → W A) :
+    stack I (fun i => x i ⊔ y i) = stack I x ⊔ stack I y :=
+    map_sup_of_map_inf_of_average (stack I) (stack_inf I) (dist_stack I) x y
   stack_const (I : Slots) {A : F} (x : W A) :
     stack I (fun _ => x) = 0 ⊗ᵍ x
   stack_ten (I : Slots) {A B : F} (x : I → W A) (y : W B) :

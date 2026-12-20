@@ -137,11 +137,6 @@ instance : Lat (web W) where
     obtain ⟨_, z, j⟩ := one z0
     exact ((h.inf i).ten j).eq ((h.ten j).inf (i.ten j))
       (by simp [weave, Lat.inf_ten, Lat.act_inf])
-  sup_ten a b z0 := by
-    obtain ⟨T, x, y, h, i⟩ := two a b
-    obtain ⟨_, z, j⟩ := one z0
-    exact ((h.sup i).ten j).eq ((h.ten j).sup (i.ten j))
-      (by simp [weave, Lat.sup_ten, Lat.act_sup])
   shift_ten a s z0 := by
     obtain ⟨T, x, h⟩ := one a
     obtain ⟨_, z, j⟩ := one z0

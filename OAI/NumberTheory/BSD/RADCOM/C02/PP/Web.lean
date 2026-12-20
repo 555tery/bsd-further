@@ -42,7 +42,6 @@ instance : Lat (web E) where
   act_inf _ := act_inf _ _
   act_shift _ := motion_shift _ _
   inf_ten := inf_tensor
-  sup_ten := sup_tensor
   shift_ten := tensor_shift
 
 instance : AllTight (web E) where

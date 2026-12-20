@@ -94,8 +94,6 @@ instance : Lat (sky W) where
     rw [atTime_act, atTime_shift, atTime_shift, atTime_act, Lat.act_shift]
   inf_ten x y z := (((seen x).inf (seen y)).ten (seen z)).eq
     (((seen x).ten (seen z)).inf ((seen y).ten (seen z))) (fun _ => Lat.inf_ten ..)
-  sup_ten x y z := (((seen x).sup (seen y)).ten (seen z)).eq
-    (((seen x).ten (seen z)).sup ((seen y).ten (seen z))) (fun _ => Lat.sup_ten ..)
   shift_ten x s y := sky_ext fun t => by
     rw [atTime_ten, atTime_shift, atTime_shift, atTime_ten, Lat.shift_ten]
 
@@ -172,9 +170,6 @@ instance : Blocks (sky W) where
   stack_inf I {_} x y := (sees_stack I (fun i => (seen (x i)).inf (seen (y i)))).eq
     ((sees_stack I fun i => seen (x i)).inf (sees_stack I fun i => seen (y i)))
     (fun _ => Blocks.stack_inf ..)
-  stack_sup I {_} x y := (sees_stack I (fun i => (seen (x i)).sup (seen (y i)))).eq
-    ((sees_stack I fun i => seen (x i)).sup (sees_stack I fun i => seen (y i)))
-    (fun _ => Blocks.stack_sup ..)
   stack_shift I {_} x s := sky_ext fun t => by
     simp only [atTime_stack, atTime_shift, Blocks.stack_shift]
   dist_stack I {_} x y := by

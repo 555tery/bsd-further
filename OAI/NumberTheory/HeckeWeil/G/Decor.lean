@@ -176,7 +176,6 @@ instance : Lat (W.decor D) where
   act_inf g := Lat.act_inf (W := W) g.1
   act_shift g := Lat.act_shift (W := W) g.1
   inf_ten := Lat.inf_ten (W := W)
-  sup_ten := Lat.sup_ten (W := W)
   shift_ten := Lat.shift_ten (W := W)
 
 instance [Conic W] : Conic (W.decor D) where
@@ -192,7 +191,6 @@ instance [Blocks W] : Blocks (W.decor D) where
   stack I _ := stack I (W := W)
   mix I _ := mix I (W := W)
   stack_inf I A := Blocks.stack_inf (W := W) I (A := A.1)
-  stack_sup I A := Blocks.stack_sup (W := W) I (A := A.1)
   stack_shift I A := Blocks.stack_shift (W := W) I (A := A.1)
   dist_stack I A := Blocks.dist_stack (W := W) I (A := A.1)
   stack_const I A := Blocks.stack_const (W := W) I (A := A.1)

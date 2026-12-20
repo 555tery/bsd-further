@@ -90,8 +90,6 @@ variable [Free U]
 instance : Blocks (web U W) where
   stack_inf I _ a b := (lim_stack I fun j => (a j).lim_rep.inf (b j).lim_rep).eq
     ((st I a).inf (st I b)) fun _ => Blocks.stack_inf ..
-  stack_sup I _ a b := (lim_stack I fun j => (a j).lim_rep.sup (b j).lim_rep).eq
-    ((st I a).sup (st I b)) fun _ => Blocks.stack_sup ..
   stack_shift I _ a s := (lim_stack I fun j => (a j).lim_rep.shiftConst s).eq
     ((st I a).shiftConst s) fun _ => Blocks.stack_shift ..
   dist_stack I _ a b := by
