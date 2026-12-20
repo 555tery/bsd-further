@@ -24,6 +24,33 @@ variable [Small.{1} ι] [UPTheory]
 
 open Sheet.Arr
 
+section
+variable {D : ι → Sheet} [∀ i, (D i).Length]
+
+/-- A family of total additive maps defines a preliminary map whenever it sends bounded
+object families to bounded object families. -/
+@[expose] def PreFun.ofTotalFamily (F : ∀ i, (C i).Map (D i)) [∀ i, (F i).Total]
+    (fits : ∀ ⦃X : ∀ i, (C i).Ob⦄, Fits U X → Fits U (fun i => (F i).ob (X i))) :
+    PreFun U C (UP U D) := by
+  have fitArr {f : ∀ i, (C i).Arr} (hf : FitsArr U f) :
+      FitsArr U (fun i => (F i).arr (f i)) :=
+    .of_on (fits hf.src) (fits hf.tgt) (.of_forall fun _ => ⟨Map.src_arr .., Map.tgt_arr ..⟩)
+  exact {
+    ob X := UP.ob U (fun i => (F i).ob (X i))
+    arr f := UP.arr U (fun i => (F i).arr (f i))
+    ob_congr _ h := UP.ob_congr (h.mono fun _ => congrArg _)
+    arr_congr _ h := UP.arr_congr (h.mono fun _ => congrArg _)
+    arr_on _ := UP.arr_on (.of_forall fun _ => ⟨Map.src_arr .., Map.tgt_arr ..⟩)
+    arr_id hx :=
+      (UP.arr_congr (.of_forall fun i => (F i).arr_id' _ (Map.Total.all (F := F i) _))).trans (UP.arr_id (fits hx))
+    arr_add hf hg h := by
+      rw [← UP.arr_add (fitArr hf) (fitArr hg)]
+      exact UP.arr_congr (h.mono fun i p => (F i).arr_add' _ _ p (Map.Total.all (F := F i) _) (Map.Total.all (F := F i) _))
+    arr_comp hg hf h := by
+      rw [← UP.arr_comp (fitArr hg) (fitArr hf)]
+      exact UP.arr_congr (h.mono fun i p => (F i).arr_comp' _ _ p (Map.Total.all (F := F i) _) (Map.Total.all (F := F i) _) (Map.Total.all (F := F i) _)) }
+end
+
 /-! ## Denominators -/
 
 theorem tendsto_ker (hf : FitsArr U f) :

@@ -78,21 +78,8 @@ theorem FitsCut.cut (ha : FitsCut U A) : FitsCut U (fun i => (F i).cut (A i)) :=
 variable [Small.{1} ι] [UPTheory]
 variable (U)
 
-@[expose] def mapPre : PreFun U C (UP U D) where
-  ob X := ob U (fun i => (F i).ob (X i))
-  arr f := arr U (fun i => (F i).arr (f i))
-  ob_congr _ h := ob_congr (h.mono fun _ => congrArg _)
-  arr_congr _ h := arr_congr (h.mono fun _ => congrArg _)
-  arr_on _ := arr_on (.of_forall fun _ => ⟨Map.src_arr .., Map.tgt_arr ..⟩)
-  arr_id hx := by
-    simp only [Map.arr_idT]
-    exact arr_id (hx.ob F)
-  arr_add hf hg h := by
-    rw [← arr_add (hf.arr F) (hg.arr F)]
-    exact arr_congr (h.mono fun i => (F i).arr_addT)
-  arr_comp hg hf h := by
-    rw [← arr_comp (hg.arr F) (hf.arr F)]
-    exact arr_congr (h.mono fun i => (F i).arr_compT)
+@[expose] def mapPre : PreFun U C (UP U D) :=
+  PreFun.ofTotalFamily F (fun {_} hx => hx.ob F)
 
 instance [∀ i, (F i).LengthPreserving] : (mapPre U F).LengthPreserving where
   tendsto_rk hx := (ob_rk (hx.ob F)).congr fun _ => Map.rk_ob _ (Map.dom_all ..)
